@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Writing Task 2 Practice</title>
+    
+    <style>
+        /* ==================== RESET & BASE ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+            background-color: #f5f5f5;
+            overflow: hidden;
+        }
+
+        /* ==================== MODAL STYLES ==================== */
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-content h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .modal-content p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .modal-content input[type="text"],
+        .modal-content input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .practice-mode-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .practice-mode-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .modal-content button {
+            background-color: #FF6B35;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .modal-content button:hover {
+            background-color: #e55a2b;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            max-width: 150px;
+        }
+
+        .submit-btn {
+            background-color: #4CAF50 !important;
+        }
+
+        .submit-btn:hover {
+            background-color: #45a049 !important;
+        }
+
+        /* ==================== HEADER ==================== */
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fff;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            height: 70px;
+        }
+
+        .header-left, .header-right {
+            flex: 1;
+        }
+
+        .header-center {
+            flex: 2;
+            text-align: center;
+        }
+
+        .ielts-logo svg {
+            display: block;
+        }
+
+        .test-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .timer {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .timer.warning {
+            color: #ff4444;
+            font-weight: bold;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            float: right;
+        }
+
+        .menu-btn span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: #333;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        .menu-btn:hover span {
+            background-color: #FF6B35;
+        }
+
+        .menu-dropdown {
+            position: absolute;
+            top: 70px;
+            right: 30px;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            border-radius: 4px;
+            display: none;
+            flex-direction: column;
+            z-index: 100;
+            min-width: 180px;
+        }
+
+        .menu-dropdown.show {
+            display: flex;
+        }
+
+        .menu-dropdown button {
+            padding: 12px 20px;
+            border: none;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            font-size: 14px;
+            color: #333;
+            transition: background-color 0.2s;
+        }
+
+        .menu-dropdown button:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* ==================== MAIN CONTAINER ==================== */
+        .main-container {
+            display: flex;
+            height: calc(100vh - 70px);
+            position: relative;
+        }
+
+        .question-panel {
+            flex: 1;
+            background-color: #f9f9f9;
+            padding: 30px;
+            overflow-y: auto;
+            border-right: 1px solid #ddd;
+        }
+
+        .task-header h2 {
+            color: #FF6B35;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .task-header p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .task-info h3 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .task-info p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .task-content {
+            margin-top: 25px;
+            line-height: 1.8;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .resizer {
+            width: 5px;
+            background-color: #ddd;
+            cursor: col-resize;
+            position: relative;
+            transition: background-color 0.2s;
+        }
+
+        .resizer:hover {
+            background-color: #FF6B35;
+        }
+
+        .answer-panel {
+            flex: 1;
+            background-color: #fff;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .answer-header {
+            color: #FF6B35;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .answer-textarea {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            font-size: 16px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            resize: none;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .answer-textarea:focus {
+            border-color: #FF6B35;
+        }
+
+        .answer-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .word-count {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .word-count.reached {
+            color: #4CAF50;
+            font-weight: 600;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .resizer {
+                display: none;
+            }
+            
+            .question-panel, .answer-panel {
+                flex: none;
+                height: 50vh;
+            }
+        }
+
+        .question-panel::-webkit-scrollbar,
+        .answer-textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .question-panel::-webkit-scrollbar-track,
+        .answer-textarea::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .question-panel::-webkit-scrollbar-thumb,
+        .answer-textarea::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        .question-panel::-webkit-scrollbar-thumb:hover,
+        .answer-textarea::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== STUDENT NAME MODAL ==================== -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <h2>IELTS Writing Task 2 Test</h2>
+            <p>Please enter your information to begin:</p>
+            <input type="text" id="studentName" placeholder="Your full name" required>
+            <input type="email" id="studentEmail" placeholder="Your email address" required>
+            <label class="practice-mode-label">
+                <input type="checkbox" id="practiceMode">
+                Practice Mode (no timer, no submission)
+            </label>
+            <button onclick="startTest()">Start Test</button>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN TEST INTERFACE ==================== -->
+    <div id="testContainer" class="hidden">
+        <header class="test-header">
+            <div class="header-left">
+                <div class="ielts-logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40">
+                        <circle cx="20" cy="20" r="18" fill="#FF6B35" stroke="#fff" stroke-width="2"/>
+                        <text x="20" y="26" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">IELTS</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="test-title">Writing Task 2 Mock Test</div>
+                <div class="timer" id="timer">45 minutes remaining</div>
+            </div>
+            <div class="header-right">
+                <button class="menu-btn" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </header>
+
+        <div id="menuDropdown" class="menu-dropdown">
+            <button onclick="showInstructions()">Instructions</button>
+            <button onclick="submitTest()">Submit Test</button>
+            <button onclick="exitFullscreen()">Exit Fullscreen</button>
+        </div>
+
+        <div class="main-container">
+            <div class="question-panel" id="questionPanel">
+                <div class="task-header">
+                    <h2 id="taskTitle">WRITING TASK 2</h2>
+                    <p id="taskInstruction">Read the text and answer the question.</p>
+                </div>
+                <div class="task-info">
+                    <h3 id="questionNumber">Essay Prompt</h3>
+                    <p id="timeAllocation">You should spend about 45 minutes on this task.</p>
+                    <p id="wordRequirement">Write at least 250 words.</p>
+                </div>
+                <div class="task-content" id="taskContent"></div>
+            </div>
+
+            <div class="resizer" id="resizer"></div>
+
+            <div class="answer-panel" id="answerPanel">
+                <div class="answer-header">Your answer</div>
+                <textarea 
+                    class="answer-textarea" 
+                    id="answerTextarea" 
+                    placeholder="Type your essay here..."
+                    spellcheck="true"
+                ></textarea>
+                <div class="answer-footer">
+                    <div class="word-count" id="wordCount">Words Count: 0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CONFIRM MODAL ==================== -->
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Submit Test?</h2>
+            <p>Are you sure you want to submit your test? You cannot edit your answer after submission.</p>
+            <div class="modal-buttons">
+                <button onclick="closeConfirmModal()">Cancel</button>
+                <button onclick="confirmSubmit()" class="submit-btn">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SUCCESS MODAL ==================== -->
+    <div id="successModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>✓ Submission Successful</h2>
+            <p>Your essay has been submitted successfully. Thank you!</p>
+            <p id="submissionDetails"></p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // CONFIGURATION - EDIT THESE VALUES
+        // ============================================
+        const CONFIG = {
+            teacherEmail: 'htkhanhlinh.teaching@gmail.com',
+            web3formsKey: '1eacce8a-8493-4026-8cfc-f1db290586ed',  // Get from https://web3forms.com
+            testNumber: 'Writing Task 2 Mock Test',
+            totalTimeMinutes: 45,
+            warningTimeMinutes: 5
+        };
+
+        // ============================================
+        // TEST QUESTIONS
+        // ============================================
+        const QUESTIONS = {
+            task: {
+                title: 'WRITING TASK 2',
+                instruction: 'Write an essay responding to the prompt below.',
+                questionNumber: 'Task 2',
+                timeAllocation: 'You should spend about 45 minutes on this task.',
+                wordRequirement: 'Write at least 250 words.',
+                minWords: 250,
+                content: `
+                    <p><strong>Some people think that governments should spend more on the prevention of health problems than investing in research to treat existing illnesses. Others, on the other hand, think that priority should be given to producing better medicines and building improved healthcare facilities.</strong></p>
+                    <p style="margin-top: 15px;"><strong>Discuss both views and give your opinion.</strong></p>
+                `
+            }
+        };
+
+        // ============================================
+        // STATE
+        // ============================================
+        let currentTask = 'task';
+        let startTime;
+        let timerInterval;
+        let isPracticeMode = false;
+        let studentName = '';
+        let studentEmail = '';
+        let answers = { task: '' };
+        let totalSeconds = CONFIG.totalTimeMinutes * 60;
+        let isSubmitted = false;
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            window.addEventListener('beforeunload', function(e) {
+                if (!isSubmitted && !isPracticeMode) {
+                    e.preventDefault();
+                    e.returnValue = '';
+                    return '';
+                }
+            });
+
+            window.addEventListener('blur', function() {
+                if (!isSubmitted && !isPracticeMode) {
+                    console.log('Warning: User left the test window');
+                }
+            });
+
+            document.addEventListener('fullscreenchange', function() {
+                if (!document.fullscreenElement && !isSubmitted && !isPracticeMode) {
+                    alert('Please stay in fullscreen mode during the test.');
+                }
+            });
+
+            setupResizer();
+        });
+
+        // ============================================
+        // ANTI-CHEATING: TAB SWITCH DETECTION
+        // ============================================
+
+        let violationCount = 0;
+        let violationLog = [];
+        const MAX_VIOLATIONS = 0; // Zero tolerance - auto-submit immediately
+
+        // Detect tab switches and window focus loss
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden && !isSubmitted && !isPracticeMode) {
+                violationCount++;
+                const timestamp = new Date().toLocaleTimeString();
+                const timeRemaining = Math.floor(totalSeconds / 60);
+
+                violationLog.push({
+                    type: 'Tab Switch',
+                    time: timestamp,
+                    timeRemaining: timeRemaining + ' minutes remaining'
+                });
+
+                console.warn(`⚠️ VIOLATION #${violationCount}: Student switched tabs at ${timestamp}`);
+
+                // Immediate auto-submit on ANY violation (MAX_VIOLATIONS = 0)
+                alert('⚠️ VIOLATION DETECTED!\n\nYou switched tabs or left the test window.\n\nYour test will be submitted immediately.\n\nAll violations have been logged and sent to your teacher.');
+                autoSubmitTest();
+            }
+        });
+
+        // Detect window focus loss (clicking outside browser)
+        window.addEventListener('blur', function() {
+            if (!isSubmitted && !isPracticeMode) {
+                const timestamp = new Date().toLocaleTimeString();
+                violationLog.push({
+                    type: 'Window Unfocused',
+                    time: timestamp,
+                    timeRemaining: Math.floor(totalSeconds / 60) + ' minutes remaining'
+                });
+                console.warn(`⚠️ Student left browser window at ${timestamp}`);
+            }
+        });
+
+        // Detect right-click attempts (prevent copy/paste)
+        document.addEventListener('contextmenu', function(e) {
+            if (!isPracticeMode && !isSubmitted) {
+                e.preventDefault();
+                alert('⚠️ Right-click is disabled during the test.');
+                violationLog.push({
+                    type: 'Right-click Attempt',
+                    time: new Date().toLocaleTimeString(),
+                    timeRemaining: Math.floor(totalSeconds / 60) + ' minutes remaining'
+                });
+            }
+        });
+
+        // Detect copy attempts
+        document.addEventListener('copy', function(e) {
+            if (!isPracticeMode && !isSubmitted) {
+                violationLog.push({
+                    type: 'Copy Attempt',
+                    time: new Date().toLocaleTimeString(),
+                    timeRemaining: Math.floor(totalSeconds / 60) + ' minutes remaining'
+                });
+                console.warn('⚠️ Student attempted to copy text');
+            }
+        });
+
+        // Detect keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (!isPracticeMode && !isSubmitted) {
+                // Detect Alt+Tab
+                if (e.altKey && e.key === 'Tab') {
+                    e.preventDefault();
+                    alert('⚠️ Alt+Tab is disabled during the test.');
+                }
+
+                // Detect Ctrl+C (copy)
+                if ((e.ctrlKey || e.metaKey) && e.key === 'c') {
+                    violationLog.push({
+                        type: 'Copy Shortcut (Ctrl+C)',
+                        time: new Date().toLocaleTimeString()
+                    });
+                }
+
+                // Detect Ctrl+V (paste)
+                if ((e.ctrlKey || e.metaKey) && e.key === 'v') {
+                    violationLog.push({
+                        type: 'Paste Shortcut (Ctrl+V)',
+                        time: new Date().toLocaleTimeString()
+                    });
+                }
+
+                // Detect F12 (Developer Tools)
+                if (e.key === 'F12') {
+                    e.preventDefault();
+                    alert('⚠️ Developer tools are disabled during the test.');
+                }
+            }
+        });
+
+        // Show warning banner when test starts (only in test mode)
+        function showTestModeWarning() {
+            if (!isPracticeMode) {
+                const warningBanner = document.createElement('div');
+                warningBanner.id = 'testWarningBanner';
+                warningBanner.style.cssText = `
+                    position: fixed;
+                    top: 70px;
+                    left: 0;
+                    right: 0;
+                    background: linear-gradient(135deg, #ff4444, #cc0000);
+                    color: white;
+                    padding: 12px 20px;
+                    text-align: center;
+                    font-weight: 600;
+                    font-size: 14px;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+                    z-index: 999;
+                    animation: slideDown 0.5s ease-out;
+                `;
+                warningBanner.innerHTML = '⚠️ TEST MODE ACTIVE: Do not switch tabs or leave this page. Violations will result in immediate submission.';
+                document.body.appendChild(warningBanner);
+
+                // Add animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes slideDown {
+                        from { transform: translateY(-100%); opacity: 0; }
+                        to { transform: translateY(0); opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(style);
+
+                // Adjust main container margin
+                const mainContainer = document.querySelector('.main-container');
+                if (mainContainer) {
+                    mainContainer.style.height = 'calc(100vh - 120px)';
+                }
+            }
+        }
+
+
+
+        // ============================================
+        // TEST CONTROL
+        // ============================================
+        function startTest() {
+            studentName = document.getElementById('studentName').value.trim();
+            studentEmail = document.getElementById('studentEmail').value.trim();
+            
+            if (!studentName) {
+                alert('Please enter your name to begin.');
+                return;
+            }
+            
+            if (!studentEmail || !studentEmail.includes('@')) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            
+            isPracticeMode = document.getElementById('practiceMode').checked;
+            
+            document.getElementById('studentModal').classList.add('hidden');
+            document.getElementById('testContainer').classList.remove('hidden');
+            
+            if (!isPracticeMode) {
+                requestFullscreen();
+            }
+            
+            loadTask('task');
+            showTestModeWarning();
+                        
+            if (!isPracticeMode) {
+                startTime = Date.now();
+                startTimer();
+            } else {
+                document.getElementById('timer').textContent = 'Practice Mode - No Timer';
+            }
+            
+            document.getElementById('answerTextarea').addEventListener('input', updateWordCount);
+        }
+
+        function requestFullscreen() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen().catch(err => console.log('Fullscreen error:', err));
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) {
+                elem.msRequestFullscreen();
+            }
+        }
+
+        function exitFullscreen() {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            } else if (document.msExitFullscreen) {
+                document.msExitFullscreen();
+            }
+        }
+
+        // ============================================
+        // TIMER
+        // ============================================
+        function startTimer() {
+            timerInterval = setInterval(function() {
+                totalSeconds--;
+                
+                if (totalSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    autoSubmitTest();
+                    return;
+                }
+                
+                updateTimerDisplay();
+                
+                if (totalSeconds === CONFIG.warningTimeMinutes * 60) {
+                    alert(`Warning: Only ${CONFIG.warningTimeMinutes} minutes remaining!`);
+                    document.getElementById('timer').classList.add('warning');
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            const timerElement = document.getElementById('timer');
+            
+            if (minutes > 0) {
+                timerElement.textContent = `${minutes} minute${minutes !== 1 ? 's' : ''} remaining`;
+            } else {
+                timerElement.textContent = `${seconds} second${seconds !== 1 ? 's' : ''} remaining`;
+            }
+        }
+
+        // ============================================
+        // TASK LOADING
+        // ============================================
+        function loadTask(taskKey) {
+            currentTask = taskKey;
+            const task = QUESTIONS[taskKey];
+            
+            document.getElementById('taskTitle').textContent = task.title;
+            document.getElementById('taskInstruction').textContent = task.instruction;
+            document.getElementById('questionNumber').textContent = task.questionNumber;
+            document.getElementById('timeAllocation').textContent = task.timeAllocation;
+            document.getElementById('wordRequirement').textContent = task.wordRequirement;
+            document.getElementById('taskContent').innerHTML = task.content;
+            
+            document.getElementById('answerTextarea').value = answers[taskKey];
+            updateWordCount();
+        }
+
+        function saveCurrentAnswer() {
+            answers[currentTask] = document.getElementById('answerTextarea').value;
+        }
+
+        // ============================================
+        // WORD COUNT
+        // ============================================
+        function updateWordCount() {
+            const text = document.getElementById('answerTextarea').value;
+            const words = text.trim().split(/\s+/).filter(word => word.length > 0);
+            const wordCount = words.length;
+            
+            const wordCountElement = document.getElementById('wordCount');
+            wordCountElement.textContent = `Words Count: ${wordCount}`;
+            
+            const minWords = QUESTIONS[currentTask].minWords;
+            if (wordCount >= minWords) {
+                wordCountElement.classList.add('reached');
+            } else {
+                wordCountElement.classList.remove('reached');
+            }
+        }
+
+        function getWordCount(text) {
+            const words = text.trim().split(/\s+/).filter(word => word.length > 0);
+            return words.length;
+        }
+
+        // ============================================
+        // MENU
+        // ============================================
+        function toggleMenu() {
+            const menu = document.getElementById('menuDropdown');
+            menu.classList.toggle('show');
+        }
+
+        function showInstructions() {
+            toggleMenu();
+            alert(`IELTS Writing Test Instructions:\n\n` +
+                  `• Complete Writing Task 2\n` +
+                  `• Write at least 250 words (45 minutes)\n` +
+                  `• Your work saves automatically\n` +
+                  `• Click Submit when finished\n` +
+                  `• Stay in fullscreen during the test`);
+        }
+
+        // ============================================
+        // SUBMISSION
+        // ============================================
+        function submitTest() {
+            toggleMenu();
+            saveCurrentAnswer();
+            
+            const taskWords = getWordCount(answers.task);
+            
+            if (taskWords === 0) {
+                if (!confirm('Warning: Your essay appears empty. Submit anyway?')) {
+                    return;
+                }
+            }
+            
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        function confirmSubmit() {
+            closeConfirmModal();
+            
+            if (isPracticeMode) {
+                showPracticeResults();
+            } else {
+                sendEmailSubmission();
+            }
+        }
+
+        function autoSubmitTest() {
+            saveCurrentAnswer();
+            alert('Time is up! Your test will be submitted automatically.');
+            
+            if (isPracticeMode) {
+                showPracticeResults();
+            } else {
+                sendEmailSubmission();
+            }
+        }
+
+        function showPracticeResults() {
+            isSubmitted = true;
+            clearInterval(timerInterval);
+            
+            const taskWords = getWordCount(answers.task);
+            
+            document.getElementById('submissionDetails').innerHTML = `
+                <strong>Practice Session Complete</strong><br><br>
+                Task 2 Word count: ${taskWords} words<br><br>
+                <em>No submission sent (Practice Mode)</em>
+            `;
+            
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('answerTextarea').disabled = true;
+        }
+
+        async function sendEmailSubmission() {
+            if (CONFIG.web3formsKey === 'YOUR_ACCESS_KEY_HERE') {
+                alert('ERROR: Web3Forms key not configured!\n\nGet your free key at: https://web3forms.com\n\nThen edit the configuration variable of this HTML file.');
+                return;
+            }
+            
+            const taskWords = getWordCount(answers.task);
+            const timeUsed = CONFIG.totalTimeMinutes - Math.floor(totalSeconds / 60);
+            
+            const formData = new FormData();
+            formData.append('access_key', CONFIG.web3formsKey);
+            formData.append('subject', `IELTS Writing Test - ${studentName} - ${CONFIG.testNumber}`);
+            formData.append('from_name', 'IELTS Test Platform');
+            formData.append('email', studentEmail);
+            formData.append('name', studentName);
+            formData.append('message', `
+IELTS Writing Test Submission
+
+Student: ${studentName}
+Email: ${studentEmail}
+Test: ${CONFIG.testNumber}
+Date: ${new Date().toLocaleString()}
+Time Used: ${timeUsed} minutes
+
+⚠️ SECURITY MONITORING REPORT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Total Violations: ${violationCount}
+${violationLog.length > 0 ? 'Violation Details:\n' + violationLog.map((v, i) => `  ${i+1}. ${v.type}\n     Time: ${v.time}${v.timeRemaining ? '\n     Test Time Remaining: ' + v.timeRemaining : ''}`).join('\n\n') : 'No violations detected - Clean test submission ✓'}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+═══════════════════════════════════════
+
+ESSAY RESPONSE (${taskWords} words)
+
+${answers.task}
+
+═══════════════════════════════════════
+            `);
+            
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    isSubmitted = true;
+                    clearInterval(timerInterval);
+                    
+                    document.getElementById('submissionDetails').innerHTML = `
+                        <strong>Submission Details:</strong><br><br>
+                        Student: ${studentName}<br>
+                        Email: ${studentEmail}<br>
+                        Word count: ${taskWords} words<br>
+                        Time Used: ${timeUsed} minutes<br><br>
+                        <em>Essay sent to ${CONFIG.teacherEmail}</em>
+                    `;
+                    
+                    document.getElementById('successModal').classList.remove('hidden');
+                    document.getElementById('answerTextarea').disabled = true;
+                    exitFullscreen();
+                } else {
+                    throw new Error('Submission failed: ' + JSON.stringify(result));
+                }
+            } catch (error) {
+                alert('Error submitting test!\n\n' + 
+                      'Save your work:\n' +
+                      'Word count: ' + taskWords + ' words\n\n' +
+                      'Error: ' + error.message);
+                console.error('Submission error:', error);
+            }
+        }
+
+        // ============================================
+        // RESIZER
+        // ============================================
+        function setupResizer() {
+            const resizer = document.getElementById('resizer');
+            const questionPanel = document.getElementById('questionPanel');
+            const answerPanel = document.getElementById('answerPanel');
+            
+            let isResizing = false;
+            
+            resizer.addEventListener('mousedown', function(e) {
+                isResizing = true;
+                document.body.style.cursor = 'col-resize';
+                document.body.style.userSelect = 'none';
+            });
+            
+            document.addEventListener('mousemove', function(e) {
+                if (!isResizing) return;
+                
+                const container = document.querySelector('.main-container');
+                const containerWidth = container.offsetWidth;
+                const mouseX = e.clientX;
+                const newQuestionWidth = (mouseX / containerWidth) * 100;
+                
+                if (newQuestionWidth > 20 && newQuestionWidth < 80) {
+                    questionPanel.style.flex = `0 0 ${newQuestionWidth}%`;
+                    answerPanel.style.flex = `0 0 ${100 - newQuestionWidth}%`;
+                }
+            });
+            
+            document.addEventListener('mouseup', function() {
+                isResizing = false;
+                document.body.style.cursor = 'default';
+                document.body.style.userSelect = 'auto';
+            });
+        }
+
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('menuDropdown');
+            const menuBtn = document.querySelector('.menu-btn');
+            
+            if (menu && menu.classList.contains('show') && 
+                !menu.contains(e.target) && !menuBtn.contains(e.target)) {
+                menu.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
